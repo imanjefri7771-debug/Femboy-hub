@@ -1,0 +1,336 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local chest = ReplicatedStorage:WaitForChild("ChestClaimNormal")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FemboyGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- MAIN WINDOW
+local window = Instance.new("Frame")
+window.Size = UDim2.fromOffset(420,330)
+window.Position = UDim2.new(.5,-210,.5,-165)
+window.BackgroundColor3 = Color3.fromRGB(25,25,30)
+window.BorderSizePixel = 0
+window.Parent = gui
+
+Instance.new("UICorner",window).CornerRadius = UDim.new(0,15)
+
+local stroke = Instance.new("UIStroke",window)
+stroke.Color = Color3.fromRGB(180,170,200)
+stroke.Thickness = 2
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,-20,0,40)
+title.Position = UDim2.fromOffset(10,10)
+title.BackgroundTransparency = 1
+title.Text = "Femboy GUI ♥"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextSize = 22
+title.Font = Enum.Font.GothamBold
+title.Parent = window
+
+-- AVATAR
+local avatar = Instance.new("ImageLabel")
+avatar.Size = UDim2.fromOffset(55,55)
+avatar.Position = UDim2.fromOffset(10,55)
+avatar.BackgroundTransparency = 1
+avatar.Image = "rbxassetid://182127140"
+avatar.Parent = window
+
+Instance.new("UICorner",avatar).CornerRadius = UDim.new(0,12)
+
+-- MESSAGE
+local message = Instance.new("TextLabel")
+message.Size = UDim2.fromOffset(335,45)
+message.Position = UDim2.fromOffset(70,60)
+message.BackgroundColor3 = Color3.fromRGB(45,45,55)
+message.BorderSizePixel = 0
+message.Text = "UWU I'm a femboy ♥"
+message.TextColor3 = Color3.fromRGB(230,210,240)
+message.TextSize = 17
+message.Font = Enum.Font.Gotham
+message.TextXAlignment = Enum.TextXAlignment.Left
+message.Parent = window
+
+Instance.new("UICorner",message).CornerRadius = UDim.new(0,10)
+
+-- TABS
+local tabs = Instance.new("Frame")
+tabs.Size = UDim2.new(1,-20,0,40)
+tabs.Position = UDim2.fromOffset(10,120)
+tabs.BackgroundTransparency = 1
+tabs.Parent = window
+
+local function makeTab(text,x)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.fromOffset(125,40)
+	b.Position = UDim2.fromOffset(x,0)
+	b.BackgroundColor3 = Color3.fromRGB(45,45,55)
+	b.Text = text
+	b.TextColor3 = Color3.new(1,1,1)
+	b.TextSize = 16
+	b.Font = Enum.Font.GothamBold
+	b.Parent = tabs
+
+	Instance.new("UICorner",b).CornerRadius = UDim.new(0,10)
+
+	return b
+end
+
+local mainTab = makeTab("Main",0)
+local miscTab = makeTab("Misc",135)
+local supportTab = makeTab("femboy porn",270)
+
+-- MAIN PAGE
+local mainPage = Instance.new("Frame")
+mainPage.Size = UDim2.new(1,-20,1,-170)
+mainPage.Position = UDim2.fromOffset(10,170)
+mainPage.BackgroundTransparency = 1
+mainPage.Parent = window
+
+-- MISC PAGE
+local miscPage = Instance.new("Frame")
+miscPage.Size = UDim2.new(1,-20,1,-170)
+miscPage.Position = UDim2.fromOffset(10,170)
+miscPage.BackgroundTransparency = 1
+miscPage.Parent = window
+
+-- SUPPORT SCROLLING PAGE
+local supportPage = Instance.new("ScrollingFrame")
+supportPage.Size = UDim2.new(1,-20,1,-170)
+supportPage.Position = UDim2.fromOffset(10,170)
+supportPage.BackgroundTransparency = 1
+supportPage.BorderSizePixel = 0
+supportPage.ScrollBarThickness = 6
+supportPage.CanvasSize = UDim2.new(0,0,0,1250)
+supportPage.ScrollingDirection = Enum.ScrollingDirection.Y
+supportPage.Parent = window
+
+miscPage.Visible = false
+supportPage.Visible = false
+
+-- GET 1K LOOP
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.fromOffset(280,45)
+toggle.Position = UDim2.fromOffset(60,5)
+toggle.BackgroundColor3 = Color3.fromRGB(55,55,65)
+toggle.Text = "Get 1K Every 1m 20s: OFF"
+toggle.TextColor3 = Color3.new(1,1,1)
+toggle.TextSize = 16
+toggle.Font = Enum.Font.GothamBold
+toggle.Parent = mainPage
+
+Instance.new("UICorner",toggle).CornerRadius = UDim.new(0,10)
+
+local enabled = false
+
+toggle.MouseButton1Click:Connect(function()
+	enabled = not enabled
+
+	if enabled then
+		toggle.Text = "Get 1K Every 1m 20s: ON ♥"
+		toggle.BackgroundColor3 = Color3.fromRGB(150,110,170)
+
+		task.spawn(function()
+			while enabled do
+				local character = player.Character or player.CharacterAdded:Wait()
+				local root = character:WaitForChild("HumanoidRootPart")
+
+				root.CFrame = CFrame.new(-164,49,-939)
+
+				task.wait(3)
+
+				if not enabled then
+					break
+				end
+
+				if chest:IsA("RemoteEvent") then
+					chest:FireServer()
+				end
+
+				task.wait(80)
+			end
+		end)
+	else
+		toggle.Text = "Get 1K Every 1m 20s: OFF"
+		toggle.BackgroundColor3 = Color3.fromRGB(55,55,65)
+	end
+end)
+
+-- MISC
+local miscLabel = Instance.new("TextLabel")
+miscLabel.Size = UDim2.new(1,0,0,40)
+miscLabel.BackgroundTransparency = 1
+miscLabel.Text = "⚙ Misc"
+miscLabel.TextColor3 = Color3.new(1,1,1)
+miscLabel.TextSize = 20
+miscLabel.Font = Enum.Font.GothamBold
+miscLabel.Parent = miscPage
+
+-- SUPPORT TITLE
+local supportTitle = Instance.new("TextLabel")
+supportTitle.Size = UDim2.new(1,0,0,40)
+supportTitle.BackgroundTransparency = 1
+supportTitle.Text = "♥🔞 PLS FUCK ME🔞♥"
+supportTitle.TextColor3 = Color3.new(1,1,1)
+supportTitle.TextSize = 22
+supportTitle.Font = Enum.Font.GothamBold
+supportTitle.Parent = supportPage
+
+-- SUPPORT TEXT
+local supportText = Instance.new("TextLabel")
+supportText.Size = UDim2.new(1,-20,0,45)
+supportText.Position = UDim2.fromOffset(10,45)
+supportText.BackgroundTransparency = 1
+supportText.Text = "Tap a button to get a porn roblox femboy link! ♥"
+supportText.TextColor3 = Color3.fromRGB(220,210,230)
+supportText.TextSize = 16
+supportText.Font = Enum.Font.Gotham
+supportText.Parent = supportPage
+
+-- YOUTUBE BUTTON FUNCTION
+local function makeYouTubeButton(text,y,url)
+	local button = Instance.new("TextButton")
+
+	button.Size = UDim2.fromOffset(280,45)
+	button.Position = UDim2.fromOffset(60,y)
+	button.BackgroundColor3 = Color3.fromRGB(55,45,60)
+	button.Text = text
+	button.TextColor3 = Color3.new(1,1,1)
+	button.TextSize = 17
+	button.Font = Enum.Font.GothamBold
+	button.Parent = supportPage
+
+	Instance.new("UICorner",button).CornerRadius = UDim.new(0,10)
+
+	button.MouseButton1Click:Connect(function()
+		if setclipboard then
+			setclipboard(url)
+
+			local oldText = button.Text
+			button.Text = "✓ Link Copied!"
+
+			task.wait(1.5)
+
+			button.Text = oldText
+		else
+			warn("Clipboard function is not available.")
+		end
+	end)
+
+	return button
+end
+
+-- YOUTUBE LINKS #1 - #20
+-- Replace each URL with your own YouTube link
+
+makeYouTubeButton("▶ my femboy complication 1",100,"https://www.xvv1deos.com/video.ohaviuvce16/roblox_femboy_compilation")
+makeYouTubeButton("▶ my femboy complacation 2",155,"https://www.txnhh.com/video-1ezakp5a/rfc")
+makeYouTubeButton("▶ my femoboy video 1",210,"https://www.xvv1deos.com/video.okeicam3b27/femboy_roblox_gets_cream_pied")
+makeYouTubeButton("▶ my femboy video 2",265,"https://www.txnhh.com/video-1fw4ed8c/cheating_cow_femboy_has_his_first_shoot_with_a_bwc_in_roblox_and_gets_addicted")
+makeYouTubeButton("▶ my femboy video 3",320,"https://www.txnhh.com/video-1gic9ba9/bbc_femboy")
+makeYouTubeButton("▶ my femboy video 4",375,"https://www.txnhh.com/video-1ffvnldb/femboy")
+makeYouTubeButton("▶ my femboy video 5",430,"https://www.txnhh.com/video-1dtmjr73/i_fuck_a_rabbit_femboy_in_roblox")
+makeYouTubeButton("▶ my femboy video 6",485,"https://www.txnhh.com/video-1celxf20/roblox_content")
+makeYouTubeButton("▶ my femboy video 7",540,"https://www.txnhh.com/video-17uek3ca/gay_roblox_sex")
+makeYouTubeButton("▶ my femboy video 8",595,"https://www.xvv1deos.com/video.ohftvam0214/femboy_with_a_job")
+makeYouTubeButton("▶ my femboy video 9",650,"https://www.xvv1deos.com/video.okimcvmfa8b/2_femboys_roblox")
+makeYouTubeButton("▶ my femboy video 10",705,"https://www.xvv1deos.com/video.oheaihh3de3/boyfriend_s_behavior")
+makeYouTubeButton("▶ my femboy video 11",760,"https://www.xvv1deos.com/video.uovmuev28d0/elevator_gay_roblox")
+makeYouTubeButton("▶ my femboy video 12",815,"https://www.xvv1deos.com/video.ucdhovbfb6c/the_good_boy")
+makeYouTubeButton("▶ my femboy video 13",870,"https://www.xvv1deos.com/video.udmivfv4819/_cock_ing_for_you")
+makeYouTubeButton("▶ my femboy video 14",925,"https://www.xvv1deos.com/video.ufeoihf37fd/love_in_trucking")
+makeYouTubeButton("▶ my femboy video 15",980,"https://www.xvv1deos.com/video.ufitmkkb094/my_ex-boyfriend")
+makeYouTubeButton("▶ my femboy video 16",1035,"https://www.xvv1deos.com/video.ufuockoccd5/good_brother")
+makeYouTubeButton("▶ my femboy video 17",1090,"https://www.xvv1deos.com/video.oukieda2e73/camp_fuck")
+makeYouTubeButton("▶ my femboy video 18",1145,"https://www.xvv1deos.com/video.oiktmed545d/weathering_with_him")
+makeYouTubeButton("▶ my femboy video 19",1200,"https://www.xvv1deos.com/video.otkmpdv48d3/player_457")
+makeYouTubeButton("▶ my femboy video 20",1255,"https://www.xvv1deos.com/video.uftlmfd70ef/lustful_ride")
+
+-- TAB SWITCHING
+local function showPage(page)
+	mainPage.Visible = false
+	miscPage.Visible = false
+	supportPage.Visible = false
+
+	page.Visible = true
+
+	if page == supportPage then
+		supportPage.CanvasPosition = Vector2.new(0,0)
+	end
+end
+
+mainTab.MouseButton1Click:Connect(function()
+	showPage(mainPage)
+end)
+
+miscTab.MouseButton1Click:Connect(function()
+	showPage(miscPage)
+end)
+
+supportTab.MouseButton1Click:Connect(function()
+	showPage(supportPage)
+end)
+
+-- GUI ON/OFF
+local guiToggle = Instance.new("TextButton")
+guiToggle.Size = UDim2.fromOffset(120,40)
+guiToggle.Position = UDim2.new(0,15,.5,-20)
+guiToggle.BackgroundColor3 = Color3.fromRGB(150,110,170)
+guiToggle.Text = "GUI: ON"
+guiToggle.TextColor3 = Color3.new(1,1,1)
+guiToggle.TextSize = 16
+guiToggle.Font = Enum.Font.GothamBold
+guiToggle.Parent = gui
+
+Instance.new("UICorner",guiToggle).CornerRadius = UDim.new(0,10)
+
+local guiEnabled = true
+
+guiToggle.MouseButton1Click:Connect(function()
+	guiEnabled = not guiEnabled
+
+	window.Visible = guiEnabled
+	guiToggle.Text = guiEnabled and "GUI: ON" or "GUI: OFF"
+end)
+
+-- DRAGGING
+local dragging = false
+local dragStart
+local startPos
+
+title.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+	or input.UserInputType == Enum.UserInputType.Touch then
+
+		dragging = true
+		dragStart = input.Position
+		startPos = window.Position
+	end
+end)
+
+title.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+	or input.UserInputType == Enum.UserInputType.Touch then
+
+		dragging = false
+	end
+end)
+
+title.InputChanged:Connect(function(input)
+	if dragging then
+		local delta = input.Position - dragStart
+
+		window.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
